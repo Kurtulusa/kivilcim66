@@ -160,7 +160,13 @@ function buildProgram(areas, wake) {
   return out;
 }
 const phaseOf = n => n <= 21 ? 0 : n <= 44 ? 1 : 2;
-const countFor = (n, time) => COUNTS[time || S.time][phaseOf(n)];
+// Alan sayısı arttıkça görev sayısı da artar; böylece her seçilen alan programda yer alır
+function countsFor(time, nAreas) {
+  const c = COUNTS[time], n = nAreas;
+  const top = time === 'short' ? n : time === 'mid' ? n + Math.ceil(n / 2) : n * 2;
+  return [Math.max(c[0], Math.ceil(n / 2)), Math.max(c[1], n), Math.max(c[2], top)];
+}
+const countFor = n => countsFor(S.time, S.areas.length)[phaseOf(n)];
 function tasksFor(n) {
   const live = t => !(t.removed && (t.removedFrom || 1) <= n);
   const base = S.program.filter(t => !t.custom && live(t)).slice(0, countFor(n));
@@ -219,7 +225,7 @@ function viewOnboarding() {
     <button class="btn" data-act="obNext">Başla</button>
     <button class="btn text" data-act="import">Yedekten geri yükle</button>`;
   if (o.step === 1) return head + `
-    <div><p class="eyebrow">PROGRAMINI OLUŞTUR</p><h1 style="font-size:28px;line-height:1.15">66 günde hangi alanlarda güçlenmek istiyorsun?</h1><p class="mut" style="margin-top:10px;font-size:14px">1–4 alan seç. Görevlerin bunlara göre hazırlanacak.</p></div>
+    <div><p class="eyebrow">PROGRAMINI OLUŞTUR</p><h1 style="font-size:28px;line-height:1.15">66 günde hangi alanlarda güçlenmek istiyorsun?</h1><p class="mut" style="margin-top:10px;font-size:14px">1–8 alan seç. Ne kadar çok alan seçersen günlük görevin o kadar artar.</p></div>
     <div class="opts">${Object.entries(AREAS).map(([k, a]) => `<button class="opt ${o.areas.includes(k) ? 'on' : ''}" data-act="area" data-k="${k}" aria-pressed="${o.areas.includes(k)}"><b>${a.name}</b><span class="sub">${a.desc}</span></button>`).join('')}</div>
     <div class="spacer"></div>
     <button class="btn" data-act="obNext" ${o.areas.length ? '' : 'disabled'}>Devam et</button>`;
@@ -230,7 +236,7 @@ function viewOnboarding() {
     <div class="spacer"></div>
     <button class="btn" data-act="obNext">Programımı oluştur</button>`;
   // step 3: özet
-  const prog = buildProgram(o.areas, o.wake), c = COUNTS[o.time];
+  const prog = buildProgram(o.areas, o.wake), c = countsFor(o.time, o.areas.length);
   const ph = PHASES.map((p, i) => {
     const added = prog.slice(i ? c[i - 1] : 0, c[i]).map(t => t.title);
     return `<div class="row card ${i === 0 ? 'acc' : ''}" style="padding:12px 14px;${i === 0 ? 'border-color:var(--acc)' : ''}"><span class="disp" style="font-size:13px;color:${i === 0 ? 'var(--acc)' : '#D4D4D8'};width:76px;flex:none;white-space:nowrap">Gün ${p[1]}–${p[2]}</span><span><b style="display:block;font-size:14px">${p[0]} · ${Math.min(c[i], prog.length)} görev</b><span class="sub">${added.length ? (i ? '+ ' : '') + esc(added.join(', ')) : 'Aynı görevlerle devam'}</span></span></div>`;
@@ -337,7 +343,7 @@ function viewCharacter() {
 
 function viewSettings() {
   const active = S.program.filter(t => !t.removed);
-  const c = COUNTS[S.time];
+  const c = countsFor(S.time, S.areas.length);
   return `
     <div><p class="eyebrow">AYARLAR</p><h1 style="font-size:30px">Programın</h1>
     <p class="mut" style="font-size:13px;margin-top:8px">Başlangıç: ${parseKey(S.startDate).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })} · Aşamalar: ${c.join(' / ')} görev. Eklediğin ya da kaldırdığın görevler bugünden itibaren geçerli olur, geçmiş günlerin bozulmaz.</p></div>
@@ -470,7 +476,7 @@ document.addEventListener('click', async e => {
       ui.ob.step = Math.max(0, ui.ob.step - 1); break;
     case 'area': {
       const a = ui.ob.areas, i = a.indexOf(k);
-      if (i >= 0) a.splice(i, 1); else if (a.length < 4) a.push(k); else toast('En fazla 4 alan seçebilirsin');
+      if (i >= 0) a.splice(i, 1); else a.push(k);
       break;
     }
     case 'time': ui.ob.time = k; ui.ob.wake = (document.getElementById('wake') || {}).value || ui.ob.wake; break;
