@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kıvılcım 66">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Kıvılcım 66</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--card:#141416;--line:#232327;--line2:#2A2A2E;--txt:#F4F4F5;--mut:#A1A1AA;--acc:#C8F560;--accbg:#141A0A;--accline:#3B4A1A;--fire:#FFB45E;--part:#6B4A22}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+button{font-family:inherit;cursor:pointer}
+#app{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 100px);display:flex;flex-direction:column;gap:18px;min-height:100vh;min-height:100dvh}
+body.nonav #app{padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:480px;margin:0 auto;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);background:rgba(14,14,16,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #1F1F23}
+body.nonav nav{display:none}
+nav button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500;min-height:48px;padding:4px}
+nav button.on{color:var(--acc)}
+h1{font-family:'Space Grotesk',Inter,sans-serif;margin:0;font-weight:700}
+.disp{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--acc);margin:0 0 8px}
+p{margin:0}
+.mut{color:var(--mut)}
+.sub{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line2);border-radius:10px;font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card.acc{background:var(--accbg);border-color:var(--accline)}
+.bar{height:8px;background:#1C1C1F;border-radius:99px;overflow:hidden;display:flex}
+.bar>i{display:block;height:100%}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--acc);color:#0B0B0C;font-size:16px;font-weight:700;text-decoration:none}
+.btn:disabled{opacity:.35}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--txt);font-weight:600;font-size:15px;min-height:50px}
+.btn.text{background:none;color:var(--mut);min-height:44px;font-size:14px;font-weight:600}
+.btn.danger{background:transparent;border:1px solid #5B2626;color:#FCA5A5;font-weight:600;font-size:15px;min-height:50px}
+.list{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-align:left}
+.task.done{background:var(--accbg);border-color:var(--accline)}
+.task:disabled{opacity:.5}
+.box{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid #52525B;display:flex;align-items:center;justify-content:center}
+.task.done .box{background:var(--acc);border-color:var(--acc)}
+.task .t{font-size:15px;font-weight:600;display:block}
+.task.done .t{color:var(--mut);text-decoration:line-through}
+.xp{font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap}
+.tabs{display:flex;gap:8px}
+.tab{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:none;color:#D4D4D8;font-size:13px;font-weight:600}
+.tab.on{background:var(--txt);color:#0B0B0C;border-color:var(--txt)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:64px;padding:12px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);color:var(--txt);display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+.opt b{font-size:15px}
+.opt.on{background:var(--accbg);border-color:var(--acc)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;background:var(--card);border-radius:12px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:none;color:#D4D4D8;font-size:13px;font-weight:600}
+.seg button.on{background:var(--txt);color:#0B0B0C}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;flex:1}
+.steps i{height:4px;border-radius:9px;background:var(--line2)}
+.steps i.on{background:var(--acc)}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--txt);display:flex;align-items:center;justify-content:center;flex:none}
+.iconbtn:disabled{opacity:.3}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grid66{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}
+.cell{aspect-ratio:1;border-radius:6px;background:#1C1C1F;border:0;padding:0;font-size:9px;font-weight:700;color:var(--txt)}
+.cell.full{background:var(--acc)}
+.cell.part{background:var(--part)}
+.cell.miss{background:#2A1A1A}
+.cell.today{box-shadow:inset 0 0 0 2px var(--txt)}
+.cell.mile{box-shadow:inset 0 0 0 1px #71717A;color:var(--mut)}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats3 .card{padding:12px}
+.stats3 .v{font-size:22px}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.badge{aspect-ratio:1;border-radius:14px;background:var(--card);border:1px dashed #3F3F46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--mut);text-align:center;padding:4px}
+.badge.on{background:var(--accbg);border:1px solid var(--accline);color:#D4D4D8}
+.emblem{border-radius:24px;background:var(--accbg);border:2px solid var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+input,select{background:#1C1C1F;border:1px solid var(--line2);color:var(--txt);border-radius:10px;min-height:46px;padding:0 12px;font-size:16px;font-family:inherit;width:100%}
+label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+.spacer{flex:1}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-200%);transition:transform .3s;background:var(--acc);color:#0B0B0C;font-weight:700;padding:12px 18px;border-radius:12px;z-index:9;max-width:90vw;text-align:center;font-size:14px}
+#toast.show{transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body class="nonav">
+<div id="app"></div>
+<nav id="nav" aria-label="Ana menü"></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="sr" aria-label="Yedek dosyası seç">
+<script>
+'use strict';
+// ---------- Sabitler ----------
+const KEY = 'kivilcim66';
+const ATTRS = ['Disiplin', 'Güç', 'Odak', 'Zihin', 'Bilgi'];
+const AREAS = {
+  disiplin: { name: 'Disiplin', desc: 'Erken kalkış, rutin', attr: 'Disiplin', tasks: [['{wake}’da uyan', 20], ['Yatağını topla', 10], ['Günü 5 dk planla', 15]] },
+  fitness:  { name: 'Fitness', desc: 'Antrenman, adım', attr: 'Güç', tasks: [['2 litre su iç', 10], ['30 dk antrenman', 30], ['Soğuk duşla bitir', 25]] },
+  uyku:     { name: 'Uyku', desc: 'Düzenli saatler', attr: 'Güç', tasks: [['23:30’da yatakta ol', 20], ['Yatmadan 1 saat ekran yok', 20]] },
+  odak:     { name: 'Odak', desc: 'Derin çalışma', attr: 'Odak', tasks: [['25 dk telefonsuz odak bloğu', 25], ['Günün en önemli işini bitir', 20]] },
+  zihin:    { name: 'Zihin', desc: 'Meditasyon, günlük', attr: 'Zihin', tasks: [['10 dk meditasyon', 15], ['3 satır günlük yaz', 15]] },
+  okuma:    { name: 'Okuma', desc: 'Her gün sayfa', attr: 'Bilgi', tasks: [['10 sayfa kitap oku', 20], ['Okuduğundan 1 not al', 10]] },
+  para:     { name: 'Para', desc: 'Harcama takibi', attr: 'Disiplin', tasks: [['Bugünkü harcamaları yaz', 15], ['Plansız alışveriş yapma', 15]] },
+  detoks:   { name: 'Dijital detoks', desc: 'Ekran süresi', attr: 'Odak', tasks: [['İlk saat telefonsuz', 25], ['Sosyal medya 30 dk altı', 20]] }
+};
+const COUNTS = { short: [2, 3, 4], mid: [3, 5, 7], long: [4, 6, 8] };
+const TIMES = [['short', '15 dk'], ['mid', '30–60 dk'], ['long', '1 saat+']];
+const PHASES = [['Temel', 1, 21], ['Güçlenme', 22, 44], ['Ustalık', 45, 66]];
+const TITLES = [[15, 'Efsane'], [12, 'Usta'], [9, 'Savaşçı'], [6, 'Kararlı'], [3, 'Çırak'], [1, 'Çaylak']];
+
+const I = {
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+  fire: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-7 1-10z"/></svg>',
+  trophy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>',
+  bolt: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
+  spark: s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#C8F560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M19 5l-3.5 3.5M8.5 15.5 5 19"/><circle cx="12" cy="12" r="2"/></svg>`,
+  left: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  right: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+  x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  lock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  star: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8F560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></svg>',
+  navToday: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
+  navMap: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
+  navMe: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+  navSet: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'
+};
+
+// ---------- Durum ----------
+let S = null;
+const ui = { screen: 'today', tab: 'todo', viewDay: null, ob: null, confirm: null };
+
+function load() { try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; } if (!S || !S.program || !S.startDate) S = null; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Kaydedilemedi: tarayıcı depolaması kapalı'); } }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Math.round(n).toLocaleString('tr-TR');
+
+// ---------- Tarih ----------
+const pad = n => String(n).padStart(2, '0');
+const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayKey = () => keyOf(new Date());
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const dayNum = k => Math.round((parseKey(k) - parseKey(S.startDate)) / 864e5) + 1;
+const keyForDay = n => { const d = parseKey(S.startDate); d.setDate(d.getDate() + n - 1); return keyOf(d); };
+const curDay = () => dayNum(todayKey());
+const lastDay = () => Math.max(1, Math.min(curDay(), 66));
+const dateLabel = n => { const k = keyForDay(n); const t = todayKey(); if (k === t) return 'Bugün'; if (dayNum(t) - n === 1) return 'Dün'; return parseKey(k).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }); };
+
+// ---------- Program ----------
+function buildProgram(areas, wake) {
+  const out = []; let i = 0, added = true;
+  while (added) { added = false; for (const a of areas) { const t = AREAS[a].tasks[i]; if (t) { out.push({ id: a + i, title: t[0].replace('{wake}', wake), xp: t[1], attr: AREAS[a].attr }); added = true; } } i++; }
+  return out;
+}
+const phaseOf = n => n <= 21 ? 0 : n <= 44 ? 1 : 2;
+const countFor = (n, time) => COUNTS[time || S.time][phaseOf(n)];
+function tasksFor(n) {
+  const live = t => !(t.removed && (t.removedFrom || 1) <= n);
+  const base = S.program.filter(t => !t.custom && live(t)).slice(0, countFor(n));
+  return base.concat(S.program.filter(t => t.custom && live(t) && (t.from || 1) <= n));
+}
+const doneMap = n => S.history[keyForDay(n)] || {};
+function score(n) { const ts = tasksFor(n); if (!ts.length) return 0; const d = doneMap(n); return ts.filter(t => d[t.id]).length / ts.length; }
+const counted = n => score(n) >= 0.7;
+
+function totals() {
+  let xp = 0; const attr = {}, cnt = {}; ATTRS.forEach(a => attr[a] = 0);
+  for (const k in S.history) for (const id in S.history[k]) {
+    const t = S.program.find(x => x.id === id); if (!t) continue;
+    xp += t.xp; attr[t.attr] = (attr[t.attr] || 0) + t.xp; cnt[id] = (cnt[id] || 0) + 1;
+  }
+  return { xp, attr, cnt };
+}
+const attrVal = x => Math.round(10 + 90 * (1 - Math.exp(-x / 1500)));
+function levelInfo(xp) { let L = 1, need = 200, acc = 0; while (xp >= acc + need) { acc += need; L++; need = 200 + 50 * (L - 1); } return { L, into: xp - acc, need }; }
+const titleOf = L => TITLES.find(t => L >= t[0])[1];
+function streak() { let n = lastDay(); if (!counted(n)) n--; let s = 0; while (n >= 1 && counted(n)) { s++; n--; } return s; }
+function bestRun(test) { let b = 0, c = 0; for (let n = 1; n <= lastDay(); n++) { if (test(n)) { c++; b = Math.max(b, c); } else c = 0; } return b; }
+const best = () => bestRun(counted);
+function countedDays() { let c = 0; for (let n = 1; n <= lastDay(); n++) if (counted(n)) c++; return c; }
+function fullDays() { let c = 0; for (let n = 1; n <= lastDay(); n++) if (score(n) === 1) c++; return c; }
+
+function badges() {
+  const T = totals(), b = best(), cd = countedDays();
+  return [
+    ['İlk adım', Object.keys(S.history).some(k => Object.keys(S.history[k]).length)],
+    ['7 gün seri', b >= 7],
+    ['21 gün seri', b >= 21],
+    ['Mükemmel hafta', bestRun(n => score(n) === 1) >= 7],
+    ['Erken kuş', (T.cnt['disiplin0'] || 0) >= 10],
+    ['Kitap kurdu', (T.cnt['okuma0'] || 0) >= 10],
+    ['44 gün', cd >= 44],
+    ['66 gün', curDay() > 66 && cd >= 44]
+  ];
+}
+
+// ---------- Yardımcılar ----------
+let toastTimer;
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400); }
+const bar = (pct, color, h) => `<div class="bar" style="height:${h || 8}px"><i style="width:${Math.max(0, Math.min(100, pct))}%;background:${color || 'var(--acc)'}"></i></div>`;
+
+// ---------- Ekranlar ----------
+function viewOnboarding() {
+  const o = ui.ob;
+  const head = o.step > 0 ? `<div class="row"><button class="iconbtn" data-act="obBack" aria-label="Geri">${I.left}</button><div class="steps">${[1, 2, 3].map(i => `<i class="${i <= o.step ? 'on' : ''}"></i>`).join('')}</div><span class="sub">${o.step}/3</span></div>` : '';
+  if (o.step === 0) return `
+    <div class="spacer"></div>
+    <div class="emblem" style="width:84px;height:84px">${I.spark(44)}</div>
+    <div><p class="eyebrow">KIVILCIM 66</p><h1 style="font-size:36px;line-height:1.08">66 günde<br>yeni bir sen.</h1></div>
+    <p class="mut" style="font-size:15px;line-height:1.5">Hedeflerini günlük görevlere çevir, XP kazan, seviye atla. Bir günün görevlerinin en az %70'ini yaparsan o gün sayılır ve serin büyür.</p>
+    <div class="spacer"></div>
+    <button class="btn" data-act="obNext">Başla</button>
+    <button class="btn text" data-act="import">Yedekten geri yükle</button>`;
+  if (o.step === 1) return head + `
+    <div><p class="eyebrow">PROGRAMINI OLUŞTUR</p><h1 style="font-size:28px;line-height:1.15">66 günde hangi alanlarda güçlenmek istiyorsun?</h1><p class="mut" style="margin-top:10px;font-size:14px">1–4 alan seç. Görevlerin bunlara göre hazırlanacak.</p></div>
+    <div class="opts">${Object.entries(AREAS).map(([k, a]) => `<button class="opt ${o.areas.includes(k) ? 'on' : ''}" data-act="area" data-k="${k}" aria-pressed="${o.areas.includes(k)}"><b>${a.name}</b><span class="sub">${a.desc}</span></button>`).join('')}</div>
+    <div class="spacer"></div>
+    <button class="btn" data-act="obNext" ${o.areas.length ? '' : 'disabled'}>Devam et</button>`;
+  if (o.step === 2) return head + `
+    <div><p class="eyebrow">PROGRAMINI OLUŞTUR</p><h1 style="font-size:28px;line-height:1.15">Günde ne kadar vaktin var?</h1><p class="mut" style="margin-top:10px;font-size:14px">Görev sayısı buna göre ayarlanır ve 66 gün boyunca kademeli artar.</p></div>
+    <div class="seg">${TIMES.map(([k, l]) => `<button class="${o.time === k ? 'on' : ''}" data-act="time" data-k="${k}" aria-pressed="${o.time === k}">${l}</button>`).join('')}</div>
+    <label>Kaçta uyanmak istiyorsun?<input type="time" id="wake" value="${esc(o.wake)}"></label>
+    <div class="spacer"></div>
+    <button class="btn" data-act="obNext">Programımı oluştur</button>`;
+  // step 3: özet
+  const prog = buildProgram(o.areas, o.wake), c = COUNTS[o.time];
+  const ph = PHASES.map((p, i) => {
+    const added = prog.slice(i ? c[i - 1] : 0, c[i]).map(t => t.title);
+    return `<div class="row card ${i === 0 ? 'acc' : ''}" style="padding:12px 14px;${i === 0 ? 'border-color:var(--acc)' : ''}"><span class="disp" style="font-size:13px;color:${i === 0 ? 'var(--acc)' : '#D4D4D8'};width:76px;flex:none;white-space:nowrap">Gün ${p[1]}–${p[2]}</span><span><b style="display:block;font-size:14px">${p[0]} · ${Math.min(c[i], prog.length)} görev</b><span class="sub">${added.length ? (i ? '+ ' : '') + esc(added.join(', ')) : 'Aynı görevlerle devam'}</span></span></div>`;
+  }).join('');
+  return head + `
+    <div><p class="eyebrow">PROGRAMIN HAZIR</p><h1 style="font-size:28px;line-height:1.15">66 gün, 3 aşama.<br>Yavaş başla, sağlam bitir.</h1>
+    <div class="chips" style="margin-top:12px">${o.areas.map(a => `<span class="chip" style="background:var(--accbg);border-color:var(--accline)">${AREAS[a].name}</span>`).join('')}<span class="chip mut">Günde ${TIMES.find(t => t[0] === o.time)[1]}</span></div></div>
+    <div class="list">${ph}</div>
+    <div class="spacer"></div>
+    <button class="btn" data-act="start">1. günü başlat</button>
+    <button class="btn text" data-act="obBack">Programı düzenle</button>`;
+}
+
+function viewToday() {
+  if (curDay() > 66) return viewFinal();
+  const n = ui.viewDay || lastDay();
+  const T = totals(), lv = levelInfo(T.xp), st = streak();
+  const ts = tasksFor(n), d = doneMap(n), doneN = ts.filter(t => d[t.id]).length, left = ts.length - doneN;
+  const shown = ts.filter(t => ui.tab === 'all' ? true : ui.tab === 'done' ? !!d[t.id] : !d[t.id]);
+  const phase = phaseOf(n);
+  const journey = ((lastDay() - 1) + score(lastDay())) / 66 * 100;
+  let msg;
+  if (!ts.length) msg = 'Bu gün için görev yok.';
+  else if (left === 0) msg = 'Günü tamamladın. Harika iş!';
+  else if (score(n) >= 0.7) msg = 'Gün sayıldı. ' + left + ' görev daha var.';
+  else msg = n === curDay() ? 'İyi gidiyorsun. ' + left + ' görev kaldı.' : left + ' görev işaretlenmemiş.';
+  const phaseNote = (n === 22 || n === 45) && n === curDay() ? `<div class="card acc" style="font-size:13px">Yeni aşama: <b>${PHASES[phase][0]}</b>. Programına yeni görevler eklendi.</div>` : '';
+  return `
+    <div class="chips">
+      <span class="chip" style="color:var(--fire)">${I.fire}${st} gün seri</span>
+      <span class="chip" style="color:#D4D4D8">${I.trophy}Sv. ${lv.L}</span>
+      <span class="chip" style="color:var(--acc)">${I.bolt}${fmt(T.xp)} XP</span>
+    </div>
+    <div class="row" style="align-items:flex-end">
+      <div style="flex:1"><h1 style="font-size:46px;line-height:1;letter-spacing:-1px">GÜN ${n} <span style="font-size:22px;color:#71717A;font-weight:500">/ 66</span></h1>
+      <p class="sub" style="margin-top:6px;font-size:13px">${dateLabel(n)} · Aşama ${phase + 1}: ${PHASES[phase][0]}</p></div>
+      <button class="iconbtn" data-act="prevDay" aria-label="Önceki gün" ${n <= 1 ? 'disabled' : ''}>${I.left}</button>
+      <button class="iconbtn" data-act="nextDay" aria-label="Sonraki gün" ${n >= lastDay() ? 'disabled' : ''}>${I.right}</button>
+    </div>
+    <p class="mut" style="font-size:15px;margin-top:-6px">${msg}</p>
+    <div style="display:flex;flex-direction:column;gap:6px">${bar(journey)}<div class="between sub"><span>Yolculuğun %${Math.floor(journey)}'i</span><span>${doneN} / ${ts.length} görev</span></div></div>
+    ${phaseNote}
+    <div class="tabs">${[['todo', 'Yapılacak', left], ['done', 'Bitti', doneN], ['all', 'Tümü', ts.length]].map(([k, l, c]) => `<button class="tab ${ui.tab === k ? 'on' : ''}" data-act="tab" data-k="${k}">${l} ${c}</button>`).join('')}</div>
+    <div class="list">${shown.map(t => `
+      <button class="task ${d[t.id] ? 'done' : ''}" data-act="toggle" data-id="${esc(t.id)}" aria-pressed="${!!d[t.id]}">
+        <span class="box">${d[t.id] ? I.check : ''}</span>
+        <span style="flex:1"><span class="t">${esc(t.title)}</span><span class="sub">${esc(t.attr)}${T.cnt[t.id] ? ' · ' + T.cnt[t.id] + ' kez yapıldı' : ''}</span></span>
+        <span class="xp">+${t.xp} XP</span>
+      </button>`).join('') || `<p class="mut" style="text-align:center;padding:24px 0;font-size:14px">${ui.tab === 'todo' && ts.length ? 'Hepsi bitti. Yarın görüşürüz.' : 'Bu listede görev yok.'}</p>`}
+    </div>`;
+}
+
+function viewJourney() {
+  const T = totals(), cd = countedDays(), ld = lastDay();
+  const pct = Math.round(cd / ld * 100);
+  const cells = [];
+  for (let n = 1; n <= 66; n++) {
+    let cls = 'cell', label = '';
+    if (n <= ld) { const s = score(n); cls += s === 1 ? ' full' : s >= 0.7 ? ' part' : (n < curDay() ? ' miss' : ''); }
+    if (n === curDay()) { cls += ' today'; label = n; }
+    else if ([7, 21, 44, 66].includes(n) && n > ld) { cls += ' mile'; label = n; }
+    cells.push(`<button class="${cls}" data-act="goDay" data-n="${n}" ${n > ld ? 'disabled' : ''} aria-label="Gün ${n}">${label}</button>`);
+  }
+  const miles = [[7, 'İlk hafta'], [21, 'Alışkanlık kökleniyor'], [44, 'Yeni aşama: Ustalık'], [66, 'Yeni sen']].map(([m, name]) => {
+    const ok = cd >= m, left = m - curDay();
+    return `<div class="row card ${ok ? 'acc' : ''}" style="padding:12px 14px"><span style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none;${ok ? 'background:var(--acc);color:#0B0B0C' : 'border:1.5px solid #52525B;color:#D4D4D8'}">${m}</span><span><b style="display:block;font-size:14px">${name}</b><span class="sub">${ok ? 'Tamamlandı · ' + m + ' gün sayıldı' : left > 0 ? left + ' gün kaldı' : 'Sayılan gün: ' + cd + ' / ' + m}</span></span></div>`;
+  }).join('');
+  return `
+    <div><p class="eyebrow">YOLCULUK</p><h1 style="font-size:30px">66 günün haritası</h1></div>
+    <div class="stats3">
+      <div class="card"><div class="disp v">%${pct}</div><div class="sub">Sayılan gün</div></div>
+      <div class="card"><div class="disp v" style="color:var(--fire)">${best()}</div><div class="sub">En uzun seri</div></div>
+      <div class="card"><div class="disp v" style="color:var(--acc)">${fmt(T.xp)}</div><div class="sub">Toplam XP</div></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+      <div class="grid66">${cells.join('')}</div>
+      <div class="chips sub" style="gap:14px">
+        <span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--acc)"></i>Tam gün</span>
+        <span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--part)"></i>%70+ (sayıldı)</span>
+        <span class="row" style="gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#2A1A1A"></i>Kaçırıldı</span>
+      </div>
+      <p class="sub">Bir güne dokunup geriye dönük işaretleme yapabilirsin.</p>
+    </div>
+    <div class="list"><b style="font-size:15px">Kilometre taşları</b>${miles}</div>`;
+}
+
+function viewCharacter() {
+  const T = totals(), lv = levelInfo(T.xp), bs = badges();
+  return `
+    <div class="row" style="gap:16px">
+      <div class="emblem" style="width:84px;height:84px">${I.spark(44)}</div>
+      <div><p class="eyebrow" style="margin:0 0 4px">SEVİYE ${lv.L}</p><h1 style="font-size:28px">${titleOf(lv.L)}</h1><p class="sub" style="font-size:13px;margin-top:4px">${lv.L < 15 ? 'Sonraki unvan: ' + titleOf(TITLES.slice().reverse().find(t => t[0] > lv.L)[0]) : 'En yüksek unvan'}</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">${bar(lv.into / lv.need * 100, null, 10)}<div class="between sub"><span>${fmt(lv.into)} / ${fmt(lv.need)} XP</span><span>Seviye ${lv.L + 1}'e ${fmt(lv.need - lv.into)} XP</span></div></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:14px;padding:16px">
+      <div class="between"><b style="font-size:15px">Özellikler</b><span class="sub">Başlangıç 10</span></div>
+      ${ATTRS.map(a => { const v = attrVal(T.attr[a] || 0); return `<div style="display:flex;flex-direction:column;gap:6px"><div class="between" style="font-size:13px"><b>${a}</b><span class="mut">${v} <b style="color:var(--acc)">+${v - 10}</b></span></div><div class="bar" style="height:6px"><i style="width:10%;background:#71717A"></i><i style="width:${v - 10}%;background:var(--acc)"></i></div></div>`; }).join('')}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="between"><b style="font-size:15px">Rozetler</b><span class="sub">${bs.filter(b => b[1]).length} / ${bs.length}</span></div>
+      <div class="badges">${bs.map(([name, ok]) => `<div class="badge ${ok ? 'on' : ''}">${ok ? I.star : I.lock}${name}</div>`).join('')}</div>
+    </div>`;
+}
+
+function viewSettings() {
+  const active = S.program.filter(t => !t.removed);
+  const c = COUNTS[S.time];
+  return `
+    <div><p class="eyebrow">AYARLAR</p><h1 style="font-size:30px">Programın</h1>
+    <p class="mut" style="font-size:13px;margin-top:8px">Başlangıç: ${parseKey(S.startDate).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })} · Aşamalar: ${c.join(' / ')} görev. Eklediğin ya da kaldırdığın görevler bugünden itibaren geçerli olur, geçmiş günlerin bozulmaz.</p></div>
+    <div class="list">${active.map(t => `
+      <div class="row card" style="padding:10px 10px 10px 14px">
+        <span style="flex:1"><b style="display:block;font-size:14px">${esc(t.title)}</b><span class="sub">${esc(t.attr)} · +${t.xp} XP${t.custom ? ' · senin görevin' : ''}</span></span>
+        <button class="iconbtn" data-act="remove" data-id="${esc(t.id)}" aria-label="${esc(t.title)} görevini kaldır" style="border:0;color:var(--mut)">${I.x}</button>
+      </div>`).join('')}
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+      <b style="font-size:15px">Kendi görevini ekle</b>
+      <label>Görev<input id="newTitle" maxlength="60" placeholder="Örn. 15 dk İngilizce çalış"></label>
+      <div class="opts">
+        <label>Özellik<select id="newAttr">${ATTRS.map(a => `<option>${a}</option>`).join('')}</select></label>
+        <label>XP<select id="newXp"><option value="10">10</option><option value="15">15</option><option value="20" selected>20</option><option value="30">30</option></select></label>
+      </div>
+      <button class="btn ghost" data-act="add">Görevi ekle</button>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;padding:16px">
+      <b style="font-size:15px">Yedekleme</b>
+      <p class="sub" style="line-height:1.5">İlerlemen yalnızca bu telefonda tutulur. Uygulamayı ana ekrandan silersen kaybolur; ara sıra yedek al ve Dosyalar'a kaydet.</p>
+      <button class="btn ghost" data-act="export">Yedeği dışa aktar</button>
+      <button class="btn ghost" data-act="import">Yedekten geri yükle</button>
+    </div>
+    <button class="btn danger" data-act="reset">${ui.confirm === 'reset' ? 'Emin misin? Tüm ilerleme silinir. Tekrar dokun' : 'Programı sıfırla ve baştan başla'}</button>
+    <p class="sub" style="text-align:center">Kıvılcım 66 · kişisel sürüm</p>`;
+}
+
+function viewFinal() {
+  const T = totals(), lv = levelInfo(T.xp), habits = S.program.filter(t => (T.cnt[t.id] || 0) >= 44).length;
+  return `
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+      <div class="disp" style="width:72px;height:72px;border-radius:22px;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:30px;color:#0B0B0C">66</div>
+      <p class="eyebrow" style="margin:0">YOLCULUK TAMAMLANDI</p>
+      <h1 style="font-size:30px;line-height:1.12">Yeni sen,<br>66 gün sonra.</h1>
+    </div>
+    <div class="opts">
+      <div class="card"><p class="sub" style="font-weight:700;letter-spacing:1px">ÖNCE · GÜN 1</p><div class="disp" style="font-size:22px;margin-top:4px">Seviye 1</div><p class="sub">Çaylak</p></div>
+      <div class="card acc" style="border-color:var(--acc)"><p class="sub" style="font-weight:700;letter-spacing:1px;color:var(--acc)">SONRA · GÜN 66</p><div class="disp" style="font-size:22px;margin-top:4px">Seviye ${lv.L}</div><p class="sub" style="color:#D4D4D8">${titleOf(lv.L)}</p></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+      ${ATTRS.map(a => { const v = attrVal(T.attr[a] || 0); return `<div style="display:grid;grid-template-columns:72px minmax(0,1fr) 64px;align-items:center;gap:10px;font-size:13px"><b>${a}</b><div class="bar" style="height:6px"><i style="width:10%;background:#71717A"></i><i style="width:${v - 10}%;background:var(--acc)"></i></div><span style="text-align:right" class="mut">10 → <b style="color:var(--acc)">${v}</b></span></div>`; }).join('')}
+    </div>
+    <div class="stats3" style="text-align:center">
+      <div class="card"><div class="disp" style="font-size:20px">${fullDays()}/66</div><div class="sub">Tam gün</div></div>
+      <div class="card"><div class="disp" style="font-size:20px;color:var(--fire)">${best()}</div><div class="sub">En uzun seri</div></div>
+      <div class="card"><div class="disp" style="font-size:20px">${habits}</div><div class="sub">Yerleşen alışkanlık</div></div>
+    </div>
+    <button class="btn" data-act="share">Dönüşümünü paylaş</button>
+    <button class="btn ghost" data-act="again">Yeni 66 gün başlat</button>`;
+}
+
+// ---------- Çizim ----------
+function render() {
+  const app = document.getElementById('app'), nav = document.getElementById('nav');
+  if (!S || ui.ob) {
+    if (!ui.ob) ui.ob = { step: 0, areas: [], time: 'mid', wake: '06:30' };
+    document.body.classList.add('nonav'); app.innerHTML = viewOnboarding(); return;
+  }
+  document.body.classList.remove('nonav');
+  const views = { today: viewToday, journey: viewJourney, character: viewCharacter, settings: viewSettings };
+  app.innerHTML = views[ui.screen]();
+  nav.innerHTML = [['today', 'Bugün', I.navToday], ['journey', 'Yolculuk', I.navMap], ['character', 'Karakter', I.navMe], ['settings', 'Ayarlar', I.navSet]]
+    .map(([k, l, ic]) => `<button class="${ui.screen === k ? 'on' : ''}" data-act="nav" data-k="${k}" ${ui.screen === k ? 'aria-current="page"' : ''}>${ic}${l}</button>`).join('');
+}
+
+// ---------- Olaylar ----------
+function startProgram() {
+  const o = ui.ob;
+  S = { v: 1, startDate: todayKey(), areas: o.areas.slice(), time: o.time, wake: o.wake, program: buildProgram(o.areas, o.wake), history: {}, runs: o.runs || 0 };
+  save(); ui.ob = null; ui.screen = 'today'; ui.viewDay = null; ui.tab = 'todo';
+  toast('1. gün başladı. Bol şans!');
+}
+
+function toggleTask(id) {
+  const n = ui.viewDay || lastDay(), k = keyForDay(n);
+  const beforeLv = levelInfo(totals().xp).L, beforeScore = score(n);
+  const m = S.history[k] = S.history[k] || {};
+  if (m[id]) delete m[id]; else m[id] = 1;
+  if (!Object.keys(m).length) delete S.history[k];
+  save();
+  const afterLv = levelInfo(totals().xp).L, s = score(n);
+  if (afterLv > beforeLv) toast('Seviye atladın! Seviye ' + afterLv + ' · ' + titleOf(afterLv));
+  else if (s === 1 && beforeScore < 1) toast('Gün tamamlandı!');
+  else if (s >= 0.7 && beforeScore < 0.7) toast('Gün sayıldı · seri devam ediyor');
+}
+
+async function exportBackup() {
+  const data = JSON.stringify({ app: 'kivilcim66', exportedAt: new Date().toISOString(), state: S }, null, 2);
+  const name = 'kivilcim66-yedek-' + todayKey() + '.json';
+  try {
+    const file = new File([data], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Kıvılcım 66 yedeği' }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Yedek indirildi');
+}
+
+document.getElementById('importFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const j = JSON.parse(r.result), st = j.state || j;
+      if (!st.program || !st.startDate || !st.history) throw 0;
+      S = st; save(); ui.ob = null; ui.screen = 'today'; ui.viewDay = null; render(); toast('Yedek geri yüklendi');
+    } catch (err) { toast('Bu dosya geçerli bir yedek değil'); }
+    e.target.value = '';
+  };
+  r.readAsText(f);
+});
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const act = el.dataset.act, k = el.dataset.k;
+  if (act !== 'reset') ui.confirm = null;
+  switch (act) {
+    case 'nav': ui.screen = k; if (k === 'today') ui.viewDay = null; window.scrollTo(0, 0); break;
+    case 'tab': ui.tab = k; break;
+    case 'toggle': toggleTask(el.dataset.id); break;
+    case 'prevDay': ui.viewDay = Math.max(1, (ui.viewDay || lastDay()) - 1); break;
+    case 'nextDay': { const nd = (ui.viewDay || lastDay()) + 1; ui.viewDay = nd >= lastDay() ? null : nd; break; }
+    case 'goDay': ui.viewDay = +el.dataset.n === lastDay() ? null : +el.dataset.n; ui.screen = 'today'; ui.tab = 'all'; window.scrollTo(0, 0); break;
+    case 'obNext':
+      if (ui.ob.step === 2) { const w = document.getElementById('wake').value; if (w) ui.ob.wake = w; }
+      ui.ob.step++; window.scrollTo(0, 0); break;
+    case 'obBack':
+      if (ui.ob.step === 1 && S) { ui.ob = null; break; }
+      ui.ob.step = Math.max(0, ui.ob.step - 1); break;
+    case 'area': {
+      const a = ui.ob.areas, i = a.indexOf(k);
+      if (i >= 0) a.splice(i, 1); else if (a.length < 4) a.push(k); else toast('En fazla 4 alan seçebilirsin');
+      break;
+    }
+    case 'time': ui.ob.time = k; ui.ob.wake = (document.getElementById('wake') || {}).value || ui.ob.wake; break;
+    case 'start': startProgram(); break;
+    case 'remove': {
+      const t = S.program.find(x => x.id === el.dataset.id);
+      if (t) { t.removed = true; t.removedFrom = lastDay(); save(); toast('Görev kaldırıldı'); }
+      break;
+    }
+    case 'add': {
+      const title = document.getElementById('newTitle').value.trim();
+      if (!title) { toast('Önce görevin adını yaz'); return; }
+      S.program.push({ id: 'c' + Date.now(), title, attr: document.getElementById('newAttr').value, xp: +document.getElementById('newXp').value, custom: true, from: lastDay() });
+      save(); toast('Görev eklendi'); break;
+    }
+    case 'export': exportBackup(); return;
+    case 'import': document.getElementById('importFile').click(); return;
+    case 'reset':
+      if (ui.confirm === 'reset') { try { localStorage.removeItem(KEY); } catch (er) {} S = null; ui.confirm = null; ui.ob = null; toast('Sıfırlandı'); }
+      else ui.confirm = 'reset';
+      break;
+    case 'share': {
+      const T = totals(), lv = levelInfo(T.xp);
+      const text = `Kıvılcım 66: 66 günlük yolculuğumu tamamladım! Seviye ${lv.L} (${titleOf(lv.L)}), ${fullDays()} tam gün, en uzun seri ${best()} gün.`;
+      try { if (navigator.share) { await navigator.share({ text }); return; } } catch (er) { return; }
+      try { await navigator.clipboard.writeText(text); toast('Metin kopyalandı'); } catch (er) { toast(text); }
+      return;
+    }
+    case 'again':
+      ui.ob = { step: 1, areas: S.areas.slice(), time: S.time, wake: S.wake, runs: (S.runs || 0) + 1 };
+      break;
+  }
+  render();
+});
+
+// Uygulama ön plana dönünce (ör. ertesi gün) yeniden çiz
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+
+load(); render();
+
+try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js'); } catch (e) {}
+</script>
+</body>
+</html>
